@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS userdb;
+USE userdb;
+
+CREATE USER IF NOT EXISTS 'appuser'@'%' IDENTIFIED BY 'appuser123';
+GRANT ALL PRIVILEGES ON userdb.* TO 'appuser'@'%';
+FLUSH PRIVILEGES;
+
+CREATE TABLE IF NOT EXISTS user_records (
+    user_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    age INT
+);
